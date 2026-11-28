@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T13:15:04.984Z",
+  "generatedAt": "2026-11-28T13:11:56.136Z",
   "note": "Built by scripts/build-data.mjs. OpenAI spend is an estimate when openAiEstimated is true.",
   "months": {
     "2025-07": {
@@ -523,8 +523,8 @@
       "returningCustomers": 13,
       "googleSpend": {
         "SH | Hats": 10582.8,
-        "Search | Hats": 4631.99,
-        "DR | Remarketing": 270.85
+        "Search | Hats": 4926.69,
+        "DR | Remarketing": 288.87
       },
       "bySource": {
         "ads-google": {
@@ -572,8 +572,8 @@
       },
       "openAiSpend": 509.34,
       "openAiEstimated": false,
-      "googleSpendTotal": 15485.64,
-      "totalAdSpend": 15994.98
+      "googleSpendTotal": 15798.36,
+      "totalAdSpend": 16307.7
     }
   },
   "offline": [
