@@ -1,13 +1,15 @@
 {
-  "_about": "OpenAI (ChatGPT) ads have no API feed yet. Until there is a real number, each day counts at dailyBudget from startDate and the dashboard marks it 'est.'. To replace an estimate with the real figure, add the month under actuals (e.g. \"2026-10\": 412.37) \u2014 actuals always win.",
+  "_about": "OpenAI (ChatGPT) ads have no API feed yet. Until there is a real number, each day counts at dailyBudget from startDate and the dashboard marks it 'est.'. To replace an estimate with the real figure, add the month under actuals (e.g. \"2026-10\": 412.37) — actuals always win.",
   "dailyBudget": 50,
-  "startDate": "2026-10-29",
+  "startDate": "2026-10-27",
   "actuals": {
-    "2026-10": 81.24,
-    "2026-11": 509.34
+    "2026-10": 216.02,
+    "2026-11": 1516.18,
+    "2026-12": 0
   },
   "actualsThrough": {
-    "2026-10": "complete month (ads started 10/29): all-time Ads Manager report $590.58 minus November $509.34 = $81.24; replaces the earlier $216.02, which could not fit 3 days at the $50 daily budget",
-    "2026-11": "2026-11-10, per Kelly (Ads Manager 11/01-11/10); month-to-date, update by hand"
+    "2026-10": "complete month. Ads Manager 10/27-11/30 = $1,732.20 minus Ads Manager 11/01-11/30 = $1,516.18 = $216.02. Campaign start date in Ads Manager is Oct 27 (not Oct 29), so this replaces the earlier $81.24, which was derived from a mismatched date window.",
+    "2026-11": "complete month, Ads Manager 11/01-11/30 as of 2026-11-30 (Nov 30 data was preliminary; billing uses UTC). Campaign paused 2026-11-30.",
+    "2026-12": "0 on purpose: campaign paused 2026-11-30, so the daily-budget estimate must not keep counting $50/day. If it is turned back on, replace with the real figure."
   }
 }
