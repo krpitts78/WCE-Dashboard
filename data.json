@@ -510,10 +510,10 @@
           "revenue": 1524.87
         }
       },
-      "openAiSpend": 81.24,
+      "openAiSpend": 216.02,
       "openAiEstimated": false,
       "googleSpendTotal": 21308.51,
-      "totalAdSpend": 21389.75
+      "totalAdSpend": 21524.53
     },
     "2026-11": {
       "orders": 49,
@@ -570,10 +570,10 @@
           "revenue": 903.72
         }
       },
-      "openAiSpend": 509.34,
+      "openAiSpend": 1516.18,
       "openAiEstimated": false,
       "googleSpendTotal": 15812.3,
-      "totalAdSpend": 16321.64
+      "totalAdSpend": 17328.48
     }
   },
   "offline": [
