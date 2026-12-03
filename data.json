@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T13:13:27.848Z",
+  "generatedAt": "2026-12-03T13:13:20.649Z",
   "note": "Built by scripts/build-data.mjs. OpenAI spend is an estimate when openAiEstimated is true.",
   "months": {
     "2025-07": {
@@ -576,26 +576,34 @@
       "totalAdSpend": 17589.26
     },
     "2026-12": {
-      "orders": 2,
-      "revenue": 1145.41,
-      "cogs": 473.96,
-      "newCustomers": 2,
-      "returningCustomers": 0,
+      "orders": 8,
+      "revenue": 4771.78,
+      "cogs": 1796.1,
+      "newCustomers": 7,
+      "returningCustomers": 1,
       "googleSpend": {
-        "Search | Hats": 358.41,
-        "DR | Remarketing": 16.7
+        "Search | Hats": 690.91,
+        "DR | Remarketing": 31.48
       },
       "bySource": {
         "ads-google": {
-          "orders": 1,
-          "revenue": 876.85
+          "orders": 2,
+          "revenue": 2531.35
+        },
+        "direct": {
+          "orders": 2,
+          "revenue": 992.64
         },
         "organic-chatgpt": {
-          "orders": 1,
-          "revenue": 268.56
+          "orders": 4,
+          "revenue": 1247.79
         }
       },
       "byCampaign": {
+        "search-hats": {
+          "orders": 1,
+          "revenue": 1654.5
+        },
         "sh-hats": {
           "orders": 1,
           "revenue": 876.85
@@ -603,8 +611,8 @@
       },
       "openAiSpend": 0,
       "openAiEstimated": false,
-      "googleSpendTotal": 375.11,
-      "totalAdSpend": 375.11
+      "googleSpendTotal": 722.39,
+      "totalAdSpend": 722.39
     }
   },
   "offline": [
@@ -658,9 +666,9 @@
     },
     {
       "month": "2026-12",
-      "orders": 3,
-      "sales": 3851.16,
-      "cogs": 1413.57
+      "orders": 5,
+      "sales": 5033.94,
+      "cogs": 1813.47
     }
   ],
   "stores": [
