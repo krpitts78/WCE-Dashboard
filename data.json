@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T13:13:20.649Z",
+  "generatedAt": "2026-12-04T13:12:51.233Z",
   "note": "Built by scripts/build-data.mjs. OpenAI spend is an estimate when openAiEstimated is true.",
   "months": {
     "2025-07": {
@@ -576,43 +576,51 @@
       "totalAdSpend": 17589.26
     },
     "2026-12": {
-      "orders": 8,
-      "revenue": 4771.78,
-      "cogs": 1796.1,
-      "newCustomers": 7,
-      "returningCustomers": 1,
+      "orders": 17,
+      "revenue": 12503.09,
+      "cogs": 4754.56,
+      "newCustomers": 14,
+      "returningCustomers": 3,
       "googleSpend": {
-        "Search | Hats": 690.91,
-        "DR | Remarketing": 31.48
+        "Search | Hats": 1024.15,
+        "DR | Remarketing": 37.35
       },
       "bySource": {
         "ads-google": {
-          "orders": 2,
-          "revenue": 2531.35
+          "orders": 4,
+          "revenue": 3385.04
         },
         "direct": {
-          "orders": 2,
-          "revenue": 992.64
+          "orders": 7,
+          "revenue": 4421.65
         },
         "organic-chatgpt": {
-          "orders": 4,
-          "revenue": 1247.79
+          "orders": 5,
+          "revenue": 1794.04
+        },
+        "organic-search": {
+          "orders": 1,
+          "revenue": 2607.59
         }
       },
       "byCampaign": {
         "search-hats": {
-          "orders": 1,
-          "revenue": 1654.5
+          "orders": 2,
+          "revenue": 1905.1
         },
         "sh-hats": {
           "orders": 1,
           "revenue": 876.85
+        },
+        "untagged (pre-template)": {
+          "orders": 1,
+          "revenue": 603.09
         }
       },
       "openAiSpend": 0,
       "openAiEstimated": false,
-      "googleSpendTotal": 722.39,
-      "totalAdSpend": 722.39
+      "googleSpendTotal": 1061.5,
+      "totalAdSpend": 1061.5
     }
   },
   "offline": [
@@ -667,7 +675,7 @@
     {
       "month": "2026-12",
       "orders": 5,
-      "sales": 5033.94,
+      "sales": 5080.55,
       "cogs": 1813.47
     }
   ],
