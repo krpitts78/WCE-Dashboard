@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T13:12:51.233Z",
+  "generatedAt": "2026-12-08T13:11:51.717Z",
   "note": "Built by scripts/build-data.mjs. OpenAI spend is an estimate when openAiEstimated is true.",
   "months": {
     "2025-07": {
@@ -576,51 +576,51 @@
       "totalAdSpend": 17589.26
     },
     "2026-12": {
-      "orders": 17,
-      "revenue": 12503.09,
-      "cogs": 4754.56,
-      "newCustomers": 14,
-      "returningCustomers": 3,
+      "orders": 25,
+      "revenue": 17299.13,
+      "cogs": 6316.59,
+      "newCustomers": 18,
+      "returningCustomers": 7,
       "googleSpend": {
-        "Search | Hats": 1024.15,
-        "DR | Remarketing": 37.35
+        "Search | Hats": 1742.01,
+        "DR | Remarketing": 80.73
       },
       "bySource": {
         "ads-google": {
-          "orders": 4,
-          "revenue": 3385.04
+          "orders": 7,
+          "revenue": 8222.22
         },
         "direct": {
-          "orders": 7,
-          "revenue": 4421.65
+          "orders": 9,
+          "revenue": 5029.92
         },
         "organic-chatgpt": {
-          "orders": 5,
-          "revenue": 1794.04
+          "orders": 6,
+          "revenue": 1912.04
         },
         "organic-search": {
-          "orders": 1,
-          "revenue": 2607.59
+          "orders": 3,
+          "revenue": 2770.52
         }
       },
       "byCampaign": {
         "search-hats": {
-          "orders": 2,
-          "revenue": 1905.1
+          "orders": 3,
+          "revenue": 5784.56
         },
         "sh-hats": {
-          "orders": 1,
-          "revenue": 876.85
+          "orders": 2,
+          "revenue": 1242.85
         },
         "untagged (pre-template)": {
-          "orders": 1,
-          "revenue": 603.09
+          "orders": 2,
+          "revenue": 1194.81
         }
       },
       "openAiSpend": 0,
       "openAiEstimated": false,
-      "googleSpendTotal": 1061.5,
-      "totalAdSpend": 1061.5
+      "googleSpendTotal": 1822.74,
+      "totalAdSpend": 1822.74
     }
   },
   "offline": [
@@ -674,9 +674,9 @@
     },
     {
       "month": "2026-12",
-      "orders": 5,
-      "sales": 5080.55,
-      "cogs": 1813.47
+      "orders": 9,
+      "sales": 7813.21,
+      "cogs": 2578.56
     }
   ],
   "stores": [
