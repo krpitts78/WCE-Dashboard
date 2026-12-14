@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T14:23:23.068Z",
+  "generatedAt": "2026-12-14T16:05:59.009Z",
   "note": "Built by scripts/build-data.mjs. OpenAI spend is an estimate when openAiEstimated is true.",
   "months": {
     "2025-07": {
@@ -577,7 +577,7 @@
     },
     "2026-12": {
       "orders": 33,
-      "revenue": 19301.12,
+      "revenue": 19328.71,
       "cogs": 7672.47,
       "newCustomers": 26,
       "returningCustomers": 7,
