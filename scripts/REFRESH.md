@@ -11,7 +11,15 @@ not "fix" a number that looks odd; report it instead.
 Let `M0` = the first day of the month TWO months before today (America/Chicago),
 e.g. on 2026-10-31, `M0` = `2026-08-01`. The window is `M0` through today.
 
-## 0. Check the script first
+## 0. Get onto main, then check the script
+The cloud session may already have this repo checked out, sometimes on a
+`claude/...` branch with no upstream, where a plain `git pull` fails. `add_repo`
+and `register_repo_root` may not exist; they are optional. If the repo is not
+checked out at all, `git clone https://github.com/krpitts78/WCE-Dashboard` and `cd` into it.
+Then, from the repo root, always:
+```
+git fetch origin main && git checkout -B main origin/main
+```
 (If the WCE Supabase connector returns a permission error, stop and put that at the top of your report; do not publish a partial refresh.)
 
 ```
@@ -20,14 +28,31 @@ node scripts/check-build-data.mjs
 ```
 Stop and report if either fails.
 
+### How to run a ShopifyQL query (steps 1, 3b, 3c)
+Shopify connector, `graphql_query` (read-only), with the ShopifyQL text in the
+Admin API's `shopifyqlQuery` field. The older `run-analytics-query` tool is gone
+since Dec 2026; if it ever comes back, its array-shaped rows still work too.
+```graphql
+{ shopifyqlQuery(query: "<ShopifyQL>") { parseErrors tableData { rows } } }
+```
+If `parseErrors` is not empty, stop and report it. Copy `tableData.rows` exactly
+as returned: objects like `{"month":"2026-12-01","order_tags":["a","b"],"orders":"3",
+"total_sales":"10.5","cost_of_goods_sold":null}`. Keep every row, keep `null` COGS
+as `null`, keep `order_tags` as the array. `scripts/build-data.mjs` reads this
+shape directly. This field returns no row count or summary total, so: if the
+number of rows equals the query's `LIMIT`, stop, the window was truncated.
+
 ## 1. Shopify sales and COGS → `/tmp/wce-in/shopifyql.json`
-Shopify connector, `run-analytics-query`:
+Run through `shopifyqlQuery` as above:
 ```
 FROM sales SHOW orders, total_sales, cost_of_goods_sold GROUP BY month, order_tags SINCE <M0> UNTIL <today> WHERE customer_tags NOT CONTAINS 'Offline_Customer' ORDER BY month, orders DESC LIMIT 200
 ```
-Save `{ "rows": <the rows array exactly as returned>, "expectTotalSales": <summaryMetric.value as a plain number, commas removed> }`.
-Copy every row, including ones with an empty COGS (keep `""`). If `rowCount` is
-200, stop: the window was truncated.
+Then run the SAME query with no grouping, to get the check total:
+```
+FROM sales SHOW orders, total_sales, cost_of_goods_sold SINCE <M0> UNTIL <today> WHERE customer_tags NOT CONTAINS 'Offline_Customer'
+```
+It returns one row. Save `{ "rows": <the grouped rows exactly as returned>, "expectTotalSales": <that one row's total_sales as a plain number> }`.
+If the grouped query returned 200 rows, stop: the window was truncated.
 
 ## 2. Order sources and customers → `sources.json`, `customers.json`
 **WCE Supabase** connector (read-only, already scoped to the WCE project, so `execute_sql` takes only `query`; do NOT use the plain "Supabase" connector, it points at a different organization), `execute_sql`. Replace
@@ -77,19 +102,19 @@ select coalesce(json_agg(r order by r.slug, r.month), '[]'::json) from (
 ```
 Save as `{ "rows": [...] }` → `stores.json`. If it returns no rows, stop and report.
 
-Store COGS → `storecogs.json`. Shopify connector, `run-analytics-query`:
+Store COGS → `storecogs.json`. Through `shopifyqlQuery` as above:
 ```
 FROM sales SHOW orders, total_sales, cost_of_goods_sold GROUP BY month, order_tags SINCE 2026-04-01 UNTIL <today> ORDER BY month, orders DESC LIMIT 1000
 ```
 Save `{ "rows": <rows exactly as returned> }`. Only groups tagged `store:<slug>` are used; the
-script ignores the rest. If `rowCount` is 1000, stop: it was truncated.
+script ignores the rest. If it returned 1000 rows, stop: it was truncated.
 
 ## 3c. Offline sales → `offline.json`, `offlinecounts.json`
-Customers tagged `Offline_Customer` (the mirror image of the main query). Shopify connector, `run-analytics-query`:
+Customers tagged `Offline_Customer` (the mirror image of the main query). Through `shopifyqlQuery` as above:
 ```
 FROM sales SHOW orders, total_sales, cost_of_goods_sold GROUP BY month, order_tags SINCE 2025-07-01 UNTIL <today> WHERE customer_tags CONTAINS 'Offline_Customer' ORDER BY month, orders DESC LIMIT 1000
 ```
-Save `{ "rows": <rows exactly as returned> }` → `offline.json`. If `rowCount` is 1000, stop. Then WCE Supabase `execute_sql`:
+Save `{ "rows": <rows exactly as returned> }` → `offline.json`. If it returned 1000 rows, stop. Then WCE Supabase `execute_sql`:
 ```sql
 select coalesce(json_agg(r order by r.month), '[]'::json) from (
   select month, count(*) as orders from attribution_orders where excluded = 'offline' group by 1) r;
@@ -111,7 +136,7 @@ negative or NaN, and once it has meaningful sales it should not be wildly below 
 completed month looks wrong, do NOT push; say what.
 
 ```
-git add data.json && git commit -m "data: daily refresh <date>" && git pull --rebase && git push
+git add data.json && git commit -m "data: daily refresh <date>" && git pull --rebase origin main && git push origin HEAD:main
 ```
 
 ## 5. Report

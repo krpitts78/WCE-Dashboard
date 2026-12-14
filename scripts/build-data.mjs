@@ -40,6 +40,22 @@ const num = (v) => {
   return n;
 };
 const monthKey = (v) => String(v).slice(0, 7); // '2026-08-01' or '2026-08' -> '2026-08'
+// ShopifyQL rows come in two shapes. The old run-analytics-query tool gave arrays,
+//   [month, "tag1,tag2", orders, total_sales, cogs]
+// while the Admin GraphQL `shopifyqlQuery` field (tableData.rows) gives objects,
+//   { month, order_tags: ["tag1","tag2"], orders, total_sales, cost_of_goods_sold }
+// with null for a blank COGS. Both become the array shape here, so the rules below
+// see the same thing whichever tool the agent used.
+const qlRow = (r) => {
+  if (Array.isArray(r)) return r;
+  const tags = Array.isArray(r.order_tags) ? r.order_tags.join(',') : (r.order_tags ?? '');
+  return [r.month, tags, r.orders, r.total_sales, r.cost_of_goods_sold];
+};
+const qlRows = (q) => {
+  const rows = q && (q.rows ?? q.tableData?.rows ?? q.data?.shopifyqlQuery?.tableData?.rows);
+  if (!Array.isArray(rows)) throw new Error('ShopifyQL input has no rows array');
+  return rows.map(qlRow);
+};
 const round2 = (n) => Math.round(n * 100) / 100;
 
 const months = {};
@@ -51,6 +67,7 @@ const m = (k) => (months[k] ||= { orders: 0, revenue: 0, cogs: 0, newCustomers: 
 //    already filtered inside the query. Verified Aug 2026: orders 95, sales
 //    $95,817.78, COGS $48,793.70 — to the cent the same as the sheet.
 const ql = read('shopifyql.json');
+ql.rows = qlRows(ql);
 // The agent copies these rows by hand, so the query's own total (summaryMetric)
 // rides along and every row must add back up to it, to within 5 cents.
 if (ql.expectTotalSales !== undefined) {
@@ -155,7 +172,7 @@ for (const [key, o] of Object.entries(months)) {
 const offlineMonths = {};
 const offlineIn = read('offline.json', null);
 if (offlineIn) {
-  for (const [month, tags, , sales, cogs] of offlineIn.rows) {
+  for (const [month, tags, , sales, cogs] of qlRows(offlineIn)) {
     if (String(tags).split(',').some((t) => t.trim().toLowerCase().startsWith('store:'))) continue;
     const o = (offlineMonths[monthKey(month)] ||= { month: monthKey(month), orders: 0, sales: 0, cogs: 0 });
     o.sales += num(sales); o.cogs += num(cogs);
@@ -194,7 +211,7 @@ if (storesIn) {
   // they get cogs = null, never a made-up zero.
   const cogsBy = {};
   const sc = read('storecogs.json', { rows: [] });
-  for (const [month, tags, , sales, cogs] of sc.rows) {
+  for (const [month, tags, , sales, cogs] of qlRows(sc)) {
     for (const t of String(tags).split(',')) {
       const tag = t.trim();
       if (!tag.toLowerCase().startsWith('store:')) continue;

@@ -35,6 +35,24 @@ eq('offline sales leave the store: groups to the Pop-up Stores tab', [oa.sales, 
   execFileSync('node', ['scripts/build-data.mjs', dir0, path.join(dir0, 'x.json')], { env: { ...process.env, BUILD_TODAY: '2026-11-01' }, stdio: 'pipe' });
   eq('a month with spend but no orders is left out', '2026-11' in JSON.parse(fs.readFileSync(path.join(dir0, 'x.json'), 'utf8')).months, false);
 }
+// The Admin GraphQL shopifyqlQuery field returns rows as objects with order_tags as an
+// array and null for a blank COGS. The same Aug 2026 data in that shape must build the same.
+{
+  const dirG = fs.mkdtempSync(path.join(os.tmpdir(), 'bdg-'));
+  for (const f of fs.readdirSync('scripts/fixture')) fs.copyFileSync(path.join('scripts/fixture', f), path.join(dirG, f));
+  const toObj = ([month, tags, orders, total_sales, cogs]) => ({ month, order_tags: String(tags).split(','), orders, total_sales, cost_of_goods_sold: cogs === '' ? null : cogs });
+  for (const f of ['shopifyql.json', 'offline.json', 'storecogs.json']) {
+    const j = JSON.parse(fs.readFileSync(path.join(dirG, f), 'utf8'));
+    j.rows = j.rows.map(toObj);
+    fs.writeFileSync(path.join(dirG, f), JSON.stringify(j));
+  }
+  const outG = path.join(dirG, 'x.json');
+  execFileSync('node', ['scripts/build-data.mjs', dirG, outG], { env: { ...process.env, BUILD_TODAY: '2026-10-31' }, stdio: 'pipe' });
+  const g = JSON.parse(fs.readFileSync(outG, 'utf8'));
+  const a = JSON.parse(fs.readFileSync(out, 'utf8'));
+  eq('GraphQL-shaped rows build the same months', g.months, a.months);
+  eq('GraphQL-shaped rows build the same stores and offline', [g.stores, g.offline], [a.stores, a.offline]);
+}
 // A mistyped row must stop the build, not publish.
 const broken = JSON.parse(fs.readFileSync('scripts/fixture/shopifyql.json','utf8'));
 broken.rows[1][3] = '89120.99';
