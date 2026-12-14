@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T13:12:20.951Z",
+  "generatedAt": "2026-12-14T14:23:23.068Z",
   "note": "Built by scripts/build-data.mjs. OpenAI spend is an estimate when openAiEstimated is true.",
   "months": {
     "2025-07": {
@@ -576,14 +576,14 @@
       "totalAdSpend": 17589.26
     },
     "2026-12": {
-      "orders": 27,
-      "revenue": 17321.62,
-      "cogs": 6685.51,
-      "newCustomers": 20,
+      "orders": 33,
+      "revenue": 19301.12,
+      "cogs": 7672.47,
+      "newCustomers": 26,
       "returningCustomers": 7,
       "googleSpend": {
-        "Search | Hats": 2037.55,
-        "DR | Remarketing": 86.4
+        "Search | Hats": 2822.82,
+        "DR | Remarketing": 134.74
       },
       "bySource": {
         "ads-google": {
@@ -591,16 +591,20 @@
           "revenue": 8797.71
         },
         "direct": {
-          "orders": 10,
-          "revenue": 5529.92
+          "orders": 11,
+          "revenue": 5636.01
+        },
+        "no_data": {
+          "orders": 2,
+          "revenue": 158.55
         },
         "organic-chatgpt": {
-          "orders": 6,
-          "revenue": 1912.04
+          "orders": 8,
+          "revenue": 3626.9
         },
         "organic-search": {
-          "orders": 3,
-          "revenue": 2770.52
+          "orders": 4,
+          "revenue": 2842.02
         }
       },
       "byCampaign": {
@@ -619,8 +623,8 @@
       },
       "openAiSpend": 0,
       "openAiEstimated": false,
-      "googleSpendTotal": 2123.95,
-      "totalAdSpend": 2123.95
+      "googleSpendTotal": 2957.56,
+      "totalAdSpend": 2957.56
     }
   },
   "offline": [
@@ -674,9 +678,9 @@
     },
     {
       "month": "2026-12",
-      "orders": 13,
-      "sales": 19208.18,
-      "cogs": 7507.54
+      "orders": 17,
+      "sales": 19707.19,
+      "cogs": 7553.35
     }
   ],
   "stores": [
@@ -964,7 +968,7 @@
       "slug": "ncs-employee-store",
       "name": "NCS Employee Store",
       "org": "Network Cabling Services",
-      "status": "force_open",
+      "status": "closed",
       "payment_mode": "pay_later",
       "month": "2026-10",
       "orders": 45,
